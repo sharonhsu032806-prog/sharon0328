@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sound Pad</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Sound Pad</p>
+          <h1>把聲音加進五格</h1>
+        </div>
+        <p class="hint">點九宮格聽一小節，再加到上方空格。可疊在一起播、一個接一個連續播，或隨機生成。</p>
+      </header>
+
+      <section class="daily" aria-label="每日任務">
+        <div>
+          <p class="eyebrow">每日任務</p>
+          <h2 id="dailyTitle">回放挑戰</h2>
+          <p class="hint" id="dailyHint">聽一小段順序，再依序點九宮格。過關可解鎖新音效。</p>
+        </div>
+        <button type="button" id="startDaily" class="primary">開始任務</button>
+      </section>
+
+      <section class="quest-bar" id="questOverlay" hidden aria-label="任務進行中">
+        <p class="eyebrow">任務進行中</p>
+        <h2 id="questTitle">回放挑戰</h2>
+        <p class="hint" id="questStatus">聽完順序後，依同樣順序點下方九宮格。</p>
+        <div class="quest-dots" id="questDots"></div>
+        <div class="mix-actions">
+          <button type="button" id="questListen" class="primary">再聽一次</button>
+          <button type="button" id="questClose">結束任務</button>
+        </div>
+      </section>
+
+      <section class="mix" aria-label="混音五格">
+        <div class="mix-row" id="slots"></div>
+        <div class="mix-actions">
+          <button type="button" id="playMix" class="primary">一起播放</button>
+          <button type="button" id="playSeq">連續播放</button>
+          <button type="button" id="randomMix">隨機生成</button>
+          <button type="button" id="clearMix">清空</button>
+        </div>
+      </section>
+
+      <section class="pads" aria-label="聲音九宮格">
+        <div class="pad-grid" id="pads"></div>
+      </section>
+
+      <section class="pads extra" id="extraSection" hidden>
+        <p class="eyebrow">解鎖音效</p>
+        <div class="pad-grid extra-grid" id="extraPads"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
